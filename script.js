@@ -12,7 +12,7 @@
     ['index.html',         'home',          ['홈', 'Home']],
     ['publications.html',  'publications',  ['논문', 'Publications']],
     ['presentations.html', 'presentations', ['발표', 'Presentations']],
-    ['experience.html',    'experience',    ['경력', 'Experience']],
+    ['experience.html',    'experience',    ['프로젝트', 'Projects']],
     ['awards.html',        'awards',        ['수상', 'Awards']],
     ['cv.html',            'cv',            ['학력·CV', 'CV']]
   ];
@@ -20,7 +20,7 @@
     home: ['', ''],
     publications: ['논문', 'Publications'],
     presentations: ['학회 발표', 'Presentations'],
-    experience: ['경력', 'Experience'],
+    experience: ['프로젝트', 'Projects'],
     awards: ['수상', 'Awards'],
     cv: ['학력·CV', 'CV']
   };
@@ -56,7 +56,7 @@
     footerEl.innerHTML =
       '<div class="wrap foot"><div>' +
         '<p class="foot-name">' + two(['박소희', 'Sohee Park']) + '</p>' +
-        '<p><a href="mailto:' + EMAIL + '">' + EMAIL + '</a><br>' +
+        '<p>' + EMAIL + '<br>' +
         two(['연세대학교 아동·가족학과 · 청소년 및 청년발달연구실', 'Department of Child and Family Studies, Yonsei University']) + '</p>' +
       '</div><p class="updated">' + two(['마지막 업데이트:', 'Last updated:']) +
         ' <time id="last-updated" datetime="' + LAST_UPDATED + '">' + LAST_UPDATED + '</time></p></div>';
@@ -106,7 +106,7 @@
     return y * 10000 + m * 100 + d;
   }
 
-  document.querySelectorAll('.entries, .poster-grid').forEach(function (list) {
+  document.querySelectorAll('.entries, .poster-grid, .projects').forEach(function (list) {
     var items = Array.prototype.slice.call(list.children);
 
     items.forEach(function (li) {

@@ -57,7 +57,7 @@ html[lang="en"] [lang="ko"] { display: none !important; }
 
 /* ===== 메인 Hero ===== */
 .hero {
-  color: #fff; padding: 5.5rem 0 5rem;
+  color: #fff; padding: 5.5rem 0 7rem;
   background: radial-gradient(900px 420px at 88% -5%, #0b4f9c 0%, rgba(11,79,156,0) 70%), var(--blue-deep);
 }
 .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
@@ -254,3 +254,82 @@ html[lang="en"] [lang="ko"] { display: none !important; }
   .site-header, .seg, .site-footer { display: none; }
   .section, .hero { padding: 1.5rem 0; }
 }
+
+/* =========================================================
+   v3 추가: 탭 타일 / 근거→현장 / 최근 활동 / 프로젝트 카드
+   ========================================================= */
+.pill-text { display: inline-block; font-size: .92rem; font-weight: 600; padding: .5rem 1.15rem; border-radius: 999px; background: #fff; color: var(--blue); user-select: all; }
+.kws-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+.kws-row span { font-size: .82rem; font-weight: 600; color: var(--blue); background: var(--tint-2); padding: .2rem .8rem; border-radius: 999px; }
+.kws-row span[lang] { display: inline-block; }
+
+/* 메인 상단 탭 타일 */
+.tabs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: -3.2rem; position: relative; z-index: 2; }
+.tab-tile { display: block; position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.3rem 1.1rem; text-decoration: none; color: var(--ink); box-shadow: 0 14px 34px rgba(0,38,79,.14); transition: transform .2s, box-shadow .2s; }
+.tab-tile:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,38,79,.2); }
+.tab-num { display: block; font-size: 2.5rem; font-weight: 800; color: var(--blue); line-height: 1.1; letter-spacing: -0.04em; }
+.tab-label { font-weight: 650; font-size: .95rem; }
+.tab-go { position: absolute; right: 1.1rem; top: 1rem; color: var(--blue); font-weight: 800; }
+
+/* 근거 만들기 → 현장으로 옮기기 */
+.bridge2 { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.2rem; align-items: stretch; }
+.bcard { border-radius: 24px; padding: 1.9rem 2rem; }
+.bcard.ev { background: #fff; border: 1.5px solid var(--blue); }
+.bcard.pr { background: var(--blue-deep); color: #fff; }
+.bstep { font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); margin: 0 0 .3rem; }
+.pr .bstep { color: #a9c4e8; }
+.bcard h3 { font-size: 1.4rem; font-weight: 800; margin: 0 0 1.2rem; }
+.bitems { display: grid; gap: .85rem; }
+.bitems li { display: flex; align-items: center; gap: .85rem; font-weight: 600; font-size: .97rem; line-height: 1.4; }
+.bico { flex: 0 0 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tint-2); }
+.pr .bico { background: rgba(255,255,255,.14); }
+.bico svg { width: 21px; height: 21px; fill: none; stroke: var(--blue); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.pr .bico svg { stroke: #fff; }
+.bmid { align-self: center; width: 58px; height: 58px; border-radius: 50%; background: var(--blue); position: relative; box-shadow: 0 0 0 8px #fff; }
+.bmid::before { content: ""; position: absolute; left: 16px; right: 16px; top: 50%; height: 2px; background: #fff; transform: translateY(-50%); }
+.bmid::after { content: ""; position: absolute; right: 16px; top: 50%; width: 10px; height: 10px; border-top: 2px solid #fff; border-right: 2px solid #fff; transform: translateY(-50%) rotate(45deg); }
+
+/* 메인: 최근 활동 (분야별) */
+.hl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.hl-col { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 1.4rem 1.5rem .8rem; }
+.hl-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: .8rem; border-bottom: 2px solid var(--blue); margin-bottom: .2rem; }
+.hl-head h3 { font-size: 1.1rem; font-weight: 800; color: var(--blue); }
+.hl-head a { font-size: .84rem; font-weight: 700; text-decoration: none; }
+.hl-item { padding: .95rem 0; border-top: 1px solid var(--line); }
+.hl-item:first-of-type { border-top: 0; }
+.hl-date { display: block; color: var(--blue); font-weight: 700; font-size: .8rem; margin-bottom: .1rem; }
+.hl-t { font-weight: 650; font-size: .95rem; line-height: 1.5; margin: 0; }
+.hl-s { color: var(--muted); font-size: .84rem; margin: .1rem 0 0; }
+
+/* 프로젝트 카드 */
+.projects { display: grid; gap: 1.2rem; margin-top: 1.4rem; }
+.project { background: var(--tint); border-radius: 20px; padding: 1.7rem 1.9rem; }
+.pj-date { display: inline-block; color: var(--blue); font-weight: 800; font-size: .86rem; margin-bottom: .35rem; }
+.project h3 { font-size: 1.15rem; font-weight: 750; margin-bottom: .35rem; }
+.pj-meta { color: var(--muted); font-size: .88rem; margin-bottom: 1.1rem; }
+.pj-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.pj-h { font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin: 0 0 .55rem; }
+.todo { color: #8a97ab; }
+
+@media (max-width: 860px) {
+  .tabs-row { grid-template-columns: repeat(2, 1fr); }
+  .bridge2 { grid-template-columns: 1fr; }
+  .bmid { justify-self: center; transform: rotate(90deg); }
+  .hl-grid { grid-template-columns: 1fr; }
+  .pj-cols { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 700px) {
+  .hero { padding-bottom: 5.5rem; }
+  .tabs-row { margin-top: -2.8rem; gap: .7rem; }
+  .tab-num { font-size: 2rem; }
+  .project { padding: 1.3rem 1.2rem; }
+}
+
+/* About 우측 요약 카드 */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+.facts { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 1.2rem 1.5rem; box-shadow: 0 10px 28px rgba(0,38,79,.07); }
+.facts dl > div { padding: .85rem 0; border-top: 1px solid var(--line); }
+.facts dl > div:first-child { border-top: 0; }
+.facts dt { font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .2rem; }
+.facts dd { margin: 0; font-weight: 550; font-size: .95rem; line-height: 1.5; }
+@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 1.4rem; } }
