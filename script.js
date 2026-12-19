@@ -10,17 +10,17 @@
   // 상단 메뉴: [파일명, 페이지 id, [한국어, English]]
   var NAV = [
     ['index.html',         'home',          ['홈', 'Home']],
-    ['cv.html',            'cv',            ['학력·경력', 'Education']],
-    ['awards.html',        'awards',        ['수상', 'Awards']],
-    ['experience.html',    'experience',    ['프로젝트', 'Projects']],
+    ['cv.html',            'cv',            ['학력·경력', 'Education & Experience']],
     ['publications.html',  'publications',  ['논문', 'Publications']],
-    ['presentations.html', 'presentations', ['발표', 'Presentations']]
+    ['presentations.html', 'presentations', ['학회 발표', 'Presentations']],
+    ['experience.html',    'experience',    ['연구과제', 'Research Projects']],
+    ['awards.html',        'awards',        ['수상', 'Awards']]
   ];
   var PAGE_TITLES = {
     home: ['', ''],
     cv: ['학력·경력', 'Education & Experience'],
     awards: ['수상', 'Awards'],
-    experience: ['프로젝트', 'Projects'],
+    experience: ['연구과제', 'Research Projects'],
     publications: ['논문', 'Publications'],
     presentations: ['학회 발표', 'Presentations']
   };
@@ -73,7 +73,7 @@
         '<p class="foot-name">' + two(['박소희', 'Sohee Park']) + '</p>' +
         '<p>' + EMAIL + '<br>' +
         two(['연세대학교 아동·가족학과 · 청소년 및 청년발달연구실', 'Department of Child and Family Studies, Yonsei University']) + '<br>' +
-        '<a href="https://yonsei-impact.imweb.me/" target="_blank" rel="noopener">' + two(['연구실 홈페이지', 'Lab website']) + '</a></p>' +
+        '<a href="https://yonsei-impact.imweb.me/" target="_blank" rel="noopener">' + two(['연구실 홈페이지', 'Lab Website']) + '</a></p>' +
       '</div><p class="updated">' + two(['마지막 업데이트:', 'Last updated:']) +
         ' <time id="last-updated" datetime="' + LAST_UPDATED + '">' + LAST_UPDATED + '</time></p></div>';
   }
@@ -134,6 +134,17 @@
       items.sort(function (a, b) { return sortKey(b) - sortKey(a); })
            .forEach(function (li) { list.appendChild(li); });
 
+    /* 수상: 연도 제목 줄 넣기 */
+    if (list.id === 'awards-list') {
+      var py = null;
+      [].slice.call(list.children).forEach(function (li) {
+        var yy = li.getAttribute('data-year');
+        if (yy !== py) {
+          var sep = document.createElement('li'); sep.className = 'year-sep'; sep.textContent = yy; sep.setAttribute('aria-hidden', 'true');
+          list.insertBefore(sep, li); py = yy;
+        }
+      });
+    }
     /* 같은 해가 이어지면 연도를 한 번만 (셀 병합처럼) */
     if (list.classList.contains('paper-list')) {
       var prev = null;
@@ -208,8 +219,8 @@
       items.forEach(function (it) {
         if (!it.isIntersecting) return;
         it.target.classList.add('in');
-        it.target.querySelectorAll('[data-count]').forEach(countUp);
-        if (it.target.hasAttribute('data-count')) countUp(it.target);
+        
+        
         io.unobserve(it.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
@@ -218,9 +229,7 @@
       el.style.setProperty('--d', ((i % 4) * 0.08) + 's');
       io.observe(el);
     });
-    document.querySelectorAll('.tab-num[data-count], .stat-n b[data-count]').forEach(function (el) {
-      el.textContent = '0';
-    });
+
   }
 
   /* ===== 프로젝트 연표: 프로젝트 카드의 data-span 값으로 그립니다 =====
@@ -256,10 +265,11 @@
       }).join('');
       var ok = el.getAttribute('data-org') || '', oe = el.getAttribute('data-org-en') || ok;
       html += '<li class="tl-row"><a class="tl-name" href="#pj' + i + '">' +
-              '<b><span lang="ko">' + ko + '</span><span lang="en">' + en + '</span></b>' +
+              '<b><span lang="ko">' + ko + '</span><span lang="en">' + en + '</span>' + (el.getAttribute('data-span').indexOf('~now') > -1 ? '<em class="now"><span lang="ko">진행 중</span><span lang="en">Ongoing</span></em>' : '') + '</b>' +
               '<i><span lang="ko">' + ok + '</span><span lang="en">' + oe + '</span></i></a>' +
-              '<span class="tl-track">' + bars + '</span></li>';
+              '<a class="tl-track" href="#pj' + i + '" tabindex="-1" aria-hidden="true">' + bars + '</a></li>';
       el.id = 'pj' + i;
+      var bk = document.createElement('a'); bk.className = 'back-tl'; bk.href = '#pj-timeline'; bk.innerHTML = '<span lang="ko">↑ 연표로 돌아가기</span><span lang="en">↑ Back to timeline</span>'; el.appendChild(bk);
     });
     html += '</ul>';
     tl.innerHTML = html;

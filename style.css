@@ -604,3 +604,85 @@ html[lang="en"] [lang="ko"] { display: none !important; }
 .entry.award .disc { width: 52px; height: 52px; }
 .entry.award[data-tier="grand"] .disc { border-color: #d9b45a; background: #fdf8ec; }
 .entry.award[data-tier="center"] .disc { border-color: var(--blue); background: #eef3fa; }
+
+/* ===== v11: 검토 의견 반영 ===== */
+.section { padding: 4.6rem 0; }
+.hero { padding: 4.2rem 0 7rem; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+.name-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1.2rem; margin-bottom: 1rem; }
+.name-sub { margin: 0; font-size: 1.15rem; font-weight: 500; letter-spacing: .04em; color: #a9c4e8; }
+.hero-net { width: min(44%, 560px); -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+.portrait::after { display: none; }
+.pills a.pri { background: transparent; border-color: rgba(255,255,255,.75); }
+.plinks { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: 1.1rem 0 0; font-size: .9rem; }
+.plinks a { color: #c6d5ea; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(198,213,234,.45); font-weight: 600; }
+.plinks a:hover { color: #fff; text-decoration-color: #fff; }
+
+/* 숫자 타일: 원형 화살표 없이 간결하게 */
+.tab-go { width: auto; height: auto; border: 0; border-radius: 0; right: 1.3rem; bottom: 1.2rem; background: none !important; }
+.tab-go svg { width: 18px; height: 18px; }
+.tab-tile:hover .tab-go { transform: translateX(3px); }
+.tab-tile:hover .tab-go svg { stroke: #fff; }
+
+/* 연구 주제: 번호·연결선 없이 같은 위계로 */
+.rtopics { margin: 1rem 0 3.6rem; border-left: 0 !important; margin-left: 0 !important; }
+.rtopics .f4 { padding: 0 1.1rem; }
+.rtopics .f4-disc { width: 84px; height: 84px; margin-bottom: 1.1rem; }
+.rtopics .f4-disc svg { width: 36px; height: 36px; }
+.rtopics .f4 h3 { font-size: 1.12rem; line-height: 1.35; }
+.rtopics .f4 p { font-size: .92rem; margin: 0; }
+.bridge.two { gap: 1.6rem; }
+.bridge.two .bcard.ev, .bridge.two .bcard.pr { padding: 2.1rem 2.2rem 2.3rem; background: var(--paper); color: var(--ink); border-top: 3px solid var(--blue); }
+.bridge.two .bcard.pr .bico { background: #fff; border-color: #9db4d6; }
+.bridge.two .bcard.pr .bico svg { stroke: var(--blue); }
+.bridge.two .bcard h3 { font-size: 1.3rem; margin-bottom: 1.1rem; }
+
+/* 소개: 대표 포스터 한 장 + 제목 */
+.about-fig { display: block; text-decoration: none; color: var(--ink); max-width: 340px; justify-self: end; }
+.about-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0,30,70,.14); transition: transform .3s; }
+.about-fig:hover img { transform: translateY(-4px); }
+.af-cap { display: block; margin-top: .9rem; font-size: .84rem; line-height: 1.55; color: var(--muted); }
+.af-cap b { display: block; color: var(--ink); font-size: .9rem; font-weight: 700; margin-bottom: .15rem; }
+.hl-grid { grid-template-columns: repeat(2, 1fr); }
+.hl-s { font-size: .82rem; }
+
+/* 프로젝트 연표: 막대도 링크, 진행 중 배지 */
+a.tl-track { display: block; }
+.tl-name .now { font-style: normal; display: inline-block; margin-left: .45rem; padding: .02rem .5rem; border-radius: 99px; background: var(--blue); color: #fff; font-size: .68rem; font-weight: 700; vertical-align: middle; }
+.back-tl { display: inline-block; margin-top: 1rem; font-size: .84rem; font-weight: 700; text-decoration: none; }
+.back-tl:hover { text-decoration: underline; }
+
+@media (max-width: 960px) {
+  .hero-net { display: none; }
+  .about-fig { justify-self: start; }
+}
+@media (max-width: 700px) {
+  .rtopics { border-left: 0 !important; margin-left: 0 !important; grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+  .rtopics .f4 { text-align: center; padding: 0 .4rem; position: static; }
+  .rtopics .f4-disc { position: static; transform: none !important; margin: 0 auto 1rem; width: 64px; height: 64px; }
+  .rtopics .f4-disc svg { width: 28px; height: 28px; }
+}
+
+/* ===== v11: 수상 — 연도별 목록 ===== */
+.award-grid { grid-template-columns: 1fr !important; gap: 0 !important; margin-top: 1.2rem; max-width: 880px; }
+.entry.award, .entry.award[data-tier] { display: block; background: none; box-shadow: none; transform: none !important; border: 0; border-top: 1px solid var(--line); padding: 1.5rem 0 1.6rem 1.6rem; overflow: visible; }
+.entry.award::before, .entry.award[data-tier]::before { top: 1.55rem; bottom: 1.65rem; width: 4px; background: var(--blue) !important; }
+.entry.award .disc { display: none; }
+.entry.award .medal, .entry.award[data-tier="grand"] .medal, .entry.award[data-tier="enc"] .medal, .entry.award[data-tier="center"] .medal { color: var(--blue-deep) !important; font-size: 1.3rem; }
+.entry.award .entry-year { font-size: .84rem; color: var(--muted); font-weight: 700; margin-bottom: .35rem; }
+.entry.award .entry-title { color: var(--ink); font-weight: 600; }
+.entry.award:hover { box-shadow: none; }
+.year-sep { list-style: none; font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; color: var(--blue); padding: 2.2rem 0 .6rem; border-top: 3px solid var(--ink); margin-top: 1.4rem; }
+.year-sep:first-child { margin-top: 0; }
+.year-sep + .entry.award { border-top: 0; }
+
+/* ===== v11: 포스터 갤러리 3열, 제목 ===== */
+.poster-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 2rem 1.6rem; }
+.pc-title { font-size: .86rem; font-weight: 700; line-height: 1.45; margin: .7rem 0 .25rem; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 700px) { .poster-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+
+/* ===== v11: 논문 — 연도 크기·간격 ===== */
+.entry.paper .entry-year { font-size: 1.35rem; }
+.entry.paper { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.hl-col { min-width: 0; }
+.hl-head { gap: .4rem 1rem; flex-wrap: wrap; }
