@@ -10,24 +10,39 @@
   // 상단 메뉴: [파일명, 페이지 id, [한국어, English]]
   var NAV = [
     ['index.html',         'home',          ['홈', 'Home']],
-    ['publications.html',  'publications',  ['논문', 'Publications']],
-    ['presentations.html', 'presentations', ['발표', 'Presentations']],
-    ['experience.html',    'experience',    ['프로젝트', 'Projects']],
+    ['cv.html',            'cv',            ['학력·경력', 'Education']],
     ['awards.html',        'awards',        ['수상', 'Awards']],
-    ['cv.html',            'cv',            ['학력·CV', 'CV']]
+    ['experience.html',    'experience',    ['프로젝트', 'Projects']],
+    ['publications.html',  'publications',  ['논문', 'Publications']],
+    ['presentations.html', 'presentations', ['발표', 'Presentations']]
   ];
   var PAGE_TITLES = {
     home: ['', ''],
-    publications: ['논문', 'Publications'],
-    presentations: ['학회 발표', 'Presentations'],
-    experience: ['프로젝트', 'Projects'],
+    cv: ['학력·경력', 'Education & Experience'],
     awards: ['수상', 'Awards'],
-    cv: ['학력·CV', 'CV']
+    experience: ['프로젝트', 'Projects'],
+    publications: ['논문', 'Publications'],
+    presentations: ['학회 발표', 'Presentations']
   };
 
   var STORE_KEY = 'cv-lang';
   var root = document.documentElement;
   var page = document.body.getAttribute('data-page') || 'home';
+
+
+  /* ---------- 아이콘 모음 (페이지마다 한 번만 넣습니다) ---------- */
+  var sprite = document.createElement('div');
+  sprite.className = 'svg-sprite';
+  sprite.setAttribute('aria-hidden', 'true');
+  sprite.innerHTML =
+    '<svg xmlns="http://www.w3.org/2000/svg">' +
+      '<symbol id="i-medal" viewBox="0 0 32 32">' +
+        '<circle cx="16" cy="13" r="8"/>' +
+        '<path d="M11.5 19.5L9 29l7-3.5L23 29l-2.5-9.5"/>' +
+        '<path d="M16 9l1.4 2.9 3.1.4-2.3 2.2.6 3.1L16 16.1 13.2 17.6l.6-3.1-2.3-2.2 3.1-.4z"/>' +
+      '</symbol>' +
+    '</svg>';
+  document.body.insertBefore(sprite, document.body.firstChild);
 
   /* ---------- 공통 헤더 / 푸터 자동 삽입 ---------- */
   function two(pair) { return '<span lang="ko">' + pair[0] + '</span><span lang="en">' + pair[1] + '</span>'; }
@@ -144,6 +159,97 @@
       document.body.appendChild(box);
     });
   });
+
+  /* ===== 연구 모형: 원을 누르면 설명이 바뀝니다 ===== */
+  var model = document.querySelector('[data-model]');
+  if (model) {
+    var nodes = model.querySelectorAll('.mnode');
+    var panels = document.querySelectorAll('.mp');
+    function pick(i) {
+      nodes.forEach(function (n, k) { n.classList.toggle('is-on', k === i); n.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      panels.forEach(function (p, k) { p.classList.toggle('is-on', k === i); });
+    }
+    nodes.forEach(function (n, i) {
+      n.addEventListener('click', function () { pick(i); });
+      n.addEventListener('mouseenter', function () { pick(i); });
+    });
+  }
+
+  /* ===== 스크롤하면 부드럽게 나타나기 + 숫자 올라가기 ===== */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el) {
+    var end = parseInt(el.getAttribute('data-count'), 10);
+    if (isNaN(end) || reduce) return;
+    var t0 = null, dur = 1100;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v.toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var targets = document.querySelectorAll('.sec-head, .f4, .bcard, .about-img, .tl-row, .pj-summary, .prose, .interest, .hl-col, .entry.paper, .entry.award, .poster-card, .project, .edu-item, .act-card, .cert, .cv-box, .tabs-row');
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (!it.isIntersecting) return;
+        it.target.classList.add('in');
+        it.target.querySelectorAll('[data-count]').forEach(countUp);
+        if (it.target.hasAttribute('data-count')) countUp(it.target);
+        io.unobserve(it.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    targets.forEach(function (el, i) {
+      el.classList.add('rv');
+      el.style.setProperty('--d', ((i % 4) * 0.08) + 's');
+      io.observe(el);
+    });
+    document.querySelectorAll('.tab-num[data-count], .stat-n b[data-count]').forEach(function (el) {
+      el.textContent = '0';
+    });
+  }
+
+  /* ===== 프로젝트 연표: 프로젝트 카드의 data-span 값으로 그립니다 =====
+     각 article.project 에 data-span="2025-07~2025-12" 처럼 적습니다.
+     진행 중이면 끝을 now 로 적고, 기간이 둘이면 data-span2 를 더 씁니다. */
+  var tl = document.getElementById('pj-timeline');
+  if (tl) {
+    var FROM = 2022, TO = 2026, SPAN = (TO - FROM + 1) * 12;
+    function pos(s) {
+      if (s === 'now') return SPAN;
+      var p = s.split('-');
+      return (parseInt(p[0], 10) - FROM) * 12 + (parseInt(p[1], 10) - 1);
+    }
+    function barsOf(el) {
+      return ['data-span', 'data-span2'].map(function (a) { return el.getAttribute(a); })
+        .filter(Boolean)
+        .map(function (v) {
+          var se = v.split('~');
+          var a = pos(se[0]), b = pos(se[1]);
+          var open = se[1] === 'now';
+          var w = Math.max((b - a) / SPAN * 100, 1.4) - (open ? 1.3 : 0);
+          return { left: (a / SPAN) * 100, width: w, open: open };
+        });
+    }
+    var rows = [].slice.call(document.querySelectorAll('.project'));
+    var html = '<div class="tl-years">';
+    for (var y = FROM; y <= TO; y++) html += '<span>' + y + '</span>';
+    html += '</div><ul class="tl-rows">';
+    rows.forEach(function (el, i) {
+      var ko = el.getAttribute('data-short') || '', en = el.getAttribute('data-short-en') || ko;
+      var bars = barsOf(el).map(function (b) {
+        return '<i class="tl-bar' + (b.open ? ' open' : '') + '" style="left:' + b.left.toFixed(2) + '%;width:' + b.width.toFixed(2) + '%"></i>';
+      }).join('');
+      html += '<li class="tl-row"><a class="tl-name" href="#pj' + i + '">' +
+              '<span lang="ko">' + ko + '</span><span lang="en">' + en + '</span></a>' +
+              '<span class="tl-track">' + bars + '</span></li>';
+      el.id = 'pj' + i;
+    });
+    html += '</ul>';
+    tl.innerHTML = html;
+  }
 
   setLang(initialLang());
 })();
