@@ -145,14 +145,18 @@
         }
       });
     }
-    /* 같은 해가 이어지면 연도를 한 번만 (셀 병합처럼) */
+    /* 논문: 연도별 섹션 제목 (편수 표시) */
     if (list.classList.contains('paper-list')) {
-      var prev = null;
+      var cnt = {};
+      [].slice.call(list.children).forEach(function (li) { var y = li.getAttribute('data-year'); cnt[y] = (cnt[y] || 0) + 1; });
+      var prevY = null;
       [].slice.call(list.children).forEach(function (li) {
         var y = li.getAttribute('data-year');
-        var slot = li.querySelector('.entry-year');
-        if (y === prev) { if (slot) slot.textContent = ''; li.classList.add('same-year'); }
-        prev = y;
+        if (y !== prevY) {
+          var sep = document.createElement('li'); sep.className = 'year-sep'; sep.setAttribute('aria-hidden', 'true');
+          sep.innerHTML = y + ' <small><span lang="ko">' + cnt[y] + '편</span><span lang="en">' + cnt[y] + (cnt[y] > 1 ? ' papers' : ' paper') + '</span></small>';
+          list.insertBefore(sep, li); prevY = y;
+        }
       });
     }
     }
@@ -213,7 +217,7 @@
     }
     requestAnimationFrame(step);
   }
-  if ('IntersectionObserver' in window && !reduce) {
+  if (false) {
     var targets = document.querySelectorAll('.sec-head, .f4, .bcard, .about-img, .tl-row, .pj-summary, .prose, .interest, .hl-col, .entry.paper, .entry.award, .poster-card, .project, .edu-item, .act-card, .cert, .cv-box, .tabs-row');
     var io = new IntersectionObserver(function (items) {
       items.forEach(function (it) {

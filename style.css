@@ -686,3 +686,125 @@ a.tl-track { display: block; }
 .entry.paper { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .hl-col { min-width: 0; }
 .hl-head { gap: .4rem 1rem; flex-wrap: wrap; }
+
+/* ===== v12: 타이포그래피·여백·구분선·너비 통일 ===== */
+body { font-size: 16px; }
+.page-head { padding: 3.4rem 0 1.8rem; }
+.page-head h1 { font-size: clamp(2rem, 4.2vw, 2.5rem); letter-spacing: -0.035em; margin-bottom: .6rem; }
+.page-head p { font-size: 1rem; }
+.page-body { padding: 1rem 0 4.5rem; }
+.sub { font-size: 1.4rem; margin: 3rem 0 .8rem; color: var(--blue-deep); }
+.sub::after { background: #cfd8e6; }
+.section { padding: 3.8rem 0; }
+.section.tint { background: #f1f4f9; }
+.sec-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.3rem); }
+.entry-title { font-size: 1.08rem; }
+.entry-authors, .entry-venue, .entry-meta { font-size: .95rem; }
+.entry-authors { color: #3a4452; font-size: 1rem; }
+.entry-summary { font-size: .98rem; color: #26303c; line-height: 1.7; }
+.tl-meta, .pj-meta { font-size: .94rem; }
+.entry, .edu-item, .hl-item { border-color: #dfe5ee; }
+.hl-head { border-bottom: 2px solid var(--blue); }
+.hl-t { font-size: 1rem; }
+.hl-s { font-size: .9rem; }
+.rv { opacity: 1 !important; transform: none !important; }
+
+/* 히어로 */
+.hero-net { display: none; }
+.hero { padding: 3.6rem 0 6rem; }
+.name-row { align-items: baseline; gap: .2rem 1rem; }
+.name-sub { font-size: 1.5rem; font-weight: 600; letter-spacing: 0; color: #c6d5ea; }
+.hero .affil { font-size: 1.02rem; color: #dbe6f4; }
+.hero .tagline { font-size: 1.22rem; }
+.pills a { font-size: .95rem; }
+.plinks a { font-size: .95rem; color: #dbe6f4; }
+.tabs-row { margin-top: -3.2rem; box-shadow: 0 8px 22px rgba(0,20,50,.08); }
+.tab-tile { min-height: 118px; padding: 1.1rem 1.3rem 1rem; }
+.tab-ico { margin-bottom: .2rem; }
+.tab-num { font-size: 2rem; margin-top: .1rem; }
+.tab-label { font-size: .98rem; }
+
+/* 연구 소개 / 대표 연구 */
+.prose.wide { max-width: 62rem; }
+.prose.wide p { font-size: 1.05rem; line-height: 1.85; margin-bottom: 1.1rem; }
+.selected { display: grid; grid-template-columns: 230px 1fr; gap: 2.4rem; margin-top: 2.6rem; padding: 2rem; background: #f1f4f9; align-items: center; }
+.sel-img img { display: block; width: 100%; height: auto; border: 1px solid #dfe5ee; box-shadow: 0 8px 20px rgba(0,30,70,.1); }
+.sel-eyebrow { margin: 0 0 .4rem; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.sel-tag { margin: 0 0 .5rem; font-size: .9rem; font-weight: 700; color: var(--muted); }
+.sel-body h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: .3rem; }
+.sel-en { font-size: .92rem; color: var(--muted); font-style: italic; margin: 0 0 .9rem; }
+.sel-body p { margin-top: 0; }
+.more { font-weight: 700; text-decoration: none; }
+.more:hover { text-decoration: underline; }
+
+/* 연구 주제 2×2 */
+.rtopics2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; margin: 1.6rem 0 2.6rem; }
+.rt { display: grid; grid-template-columns: 64px 1fr; gap: 1.2rem; padding: 1.6rem 1.7rem; background: #fff; border: 1px solid #dfe5ee; border-top: 3px solid var(--blue); }
+.rt-ico { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #9db4d6; display: grid; place-items: center; background: #f1f4f9; }
+.rt-ico svg { width: 28px; height: 28px; fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rt h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: .15rem; }
+.rt-sub { margin: 0 0 .6rem; font-size: .82rem; font-weight: 700; letter-spacing: .04em; color: var(--blue); }
+.rt p { margin: 0 0 .5rem; font-size: .98rem; line-height: 1.65; color: #2b323d; }
+.rt-kw { color: var(--muted) !important; font-size: .9rem !important; margin: .2rem 0 0 !important; }
+
+/* 연구방법(밝음) / 응용연구(네이비) 대비 */
+.bridge.two .bcard.ev { background: #fff; border: 1px solid #dfe5ee; border-top: 3px solid var(--blue); }
+.bridge.two .bcard.pr { background: var(--blue-deep); color: #fff; border: 0; border-top: 3px solid #a9c4e8; }
+.bridge.two .bcard.pr .bico { background: transparent; border-color: rgba(255,255,255,.45); }
+.bridge.two .bcard.pr .bico svg { stroke: #fff; }
+.bridge.two .bcard h3 { font-size: 1.3rem; }
+.bgrp { margin: 1.1rem 0 .1rem; font-size: .8rem; font-weight: 800; letter-spacing: .08em; color: var(--blue); }
+.bgrp:first-child { margin-top: 0; }
+.bitems { gap: .7rem; }
+.bitems li { font-size: 1rem; }
+
+/* 수상: 2열 + 묶음 */
+.award-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 0 3rem !important; max-width: none; margin-top: .6rem; }
+.year-sep { grid-column: 1 / -1; border-top: 1px solid #cfd8e6; margin-top: 1.6rem; padding: 1.2rem 0 .4rem; font-size: 1.6rem; }
+.year-sep small { font-size: .9rem; font-weight: 700; color: var(--muted); letter-spacing: 0; margin-left: .5rem; }
+.entry.award, .entry.award[data-tier] { border-top: 1px solid #dfe5ee; padding: 1.3rem 0 1.4rem 1.4rem; }
+.year-sep + .entry.award, .year-sep + .entry.award + .entry.award { border-top: 0; }
+.entry.award .entry-summary { border-left: 0 !important; padding-left: 0; font-size: .98rem; }
+.entry.award .entry-title { font-size: 1rem; }
+.entry.award .medal { font-size: 1.3rem; }
+.entry.award.group { grid-column: 1 / -1; }
+.sub-awards { margin-top: .6rem; display: grid; gap: .1rem; }
+.sub-awards li { display: grid; grid-template-columns: 8.5rem 1fr auto; gap: 1rem; align-items: baseline; padding: .7rem 0; border-top: 1px solid #e6ebf2; }
+.sub-awards li:first-child { border-top: 0; }
+.sub-awards .medal { font-size: 1.1rem; font-weight: 800; color: var(--blue-deep); }
+.sub-awards .sa-t { font-size: .98rem; line-height: 1.55; }
+
+/* 논문 */
+.entry.paper { display: block; padding: 1.4rem 0 1.5rem; border-top: 1px solid #dfe5ee; }
+.year-sep + .entry.paper { border-top: 0; }
+.entry.paper .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.entry.paper .paper-side .entry-year { display: none; }
+.entry.paper .entry-title { font-size: 1.15rem; }
+.entry.paper .entry-venue { font-style: italic; color: #3a4452; font-size: .98rem; }
+.entry.paper .entry-links { margin: .6rem 0 0 !important; display: flex; gap: 1.1rem; }
+.entry.paper .lnk, .entry.paper .lnk.ghost { background: none; border: 0; padding: 0; font-size: .9rem; font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 포스터: 잘림 없이 */
+.thumb { background: #eef2f8; }
+.thumb img { object-fit: contain; object-position: center; }
+.thumb::after { content: "+"; position: absolute; right: .5rem; bottom: .5rem; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 1rem; line-height: 1; opacity: .9; }
+.pc-title { min-height: 3em; }
+.pc-venue { font-size: .86rem; }
+
+/* 학력·경력 */
+.act-grid { grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.edu-item { grid-template-columns: 130px 1fr; }
+.rt-sub, .bgrp { text-transform: none; }
+
+@media (max-width: 960px) {
+  .rtopics2, .award-grid { grid-template-columns: 1fr !important; }
+  .selected { grid-template-columns: 1fr; }
+  .sel-img { max-width: 240px; }
+  .act-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .rt { grid-template-columns: 1fr; }
+  .sub-awards li { grid-template-columns: 1fr; gap: .2rem; }
+  .selected { padding: 1.2rem; }
+}
+.kw-chips span, .kw-chips a, .chips span, .chips a, .kw span { border: 0 !important; background: none !important; padding: 0 !important; border-radius: 0 !important; color: var(--blue-deep); font-weight: 700; }
