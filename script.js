@@ -72,7 +72,8 @@
       '<div class="wrap foot"><div>' +
         '<p class="foot-name">' + two(['박소희', 'Sohee Park']) + '</p>' +
         '<p>' + EMAIL + '<br>' +
-        two(['연세대학교 아동·가족학과 · 청소년 및 청년발달연구실', 'Department of Child and Family Studies, Yonsei University']) + '</p>' +
+        two(['연세대학교 아동·가족학과 · 청소년 및 청년발달연구실', 'Department of Child and Family Studies, Yonsei University']) + '<br>' +
+        '<a href="https://yonsei-impact.imweb.me/" target="_blank" rel="noopener">' + two(['연구실 홈페이지', 'Lab website']) + '</a></p>' +
       '</div><p class="updated">' + two(['마지막 업데이트:', 'Last updated:']) +
         ' <time id="last-updated" datetime="' + LAST_UPDATED + '">' + LAST_UPDATED + '</time></p></div>';
   }
@@ -132,6 +133,17 @@
     if (list.classList.contains('sortable')) {
       items.sort(function (a, b) { return sortKey(b) - sortKey(a); })
            .forEach(function (li) { list.appendChild(li); });
+
+    /* 같은 해가 이어지면 연도를 한 번만 (셀 병합처럼) */
+    if (list.classList.contains('paper-list')) {
+      var prev = null;
+      [].slice.call(list.children).forEach(function (li) {
+        var y = li.getAttribute('data-year');
+        var slot = li.querySelector('.entry-year');
+        if (y === prev) { if (slot) slot.textContent = ''; li.classList.add('same-year'); }
+        prev = y;
+      });
+    }
     }
   });
 
@@ -242,8 +254,10 @@
       var bars = barsOf(el).map(function (b) {
         return '<i class="tl-bar' + (b.open ? ' open' : '') + '" style="left:' + b.left.toFixed(2) + '%;width:' + b.width.toFixed(2) + '%"></i>';
       }).join('');
+      var ok = el.getAttribute('data-org') || '', oe = el.getAttribute('data-org-en') || ok;
       html += '<li class="tl-row"><a class="tl-name" href="#pj' + i + '">' +
-              '<span lang="ko">' + ko + '</span><span lang="en">' + en + '</span></a>' +
+              '<b><span lang="ko">' + ko + '</span><span lang="en">' + en + '</span></b>' +
+              '<i><span lang="ko">' + ok + '</span><span lang="en">' + oe + '</span></i></a>' +
               '<span class="tl-track">' + bars + '</span></li>';
       el.id = 'pj' + i;
     });

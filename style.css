@@ -166,7 +166,7 @@ html[lang="en"] [lang="ko"] { display: none !important; }
 /* ===== 안쪽 페이지 제목 ===== */
 .page-head { padding: 5rem 0 2.6rem; border-bottom: 1px solid var(--line); }
 .page-head h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -0.045em; margin-bottom: .7rem; }
-.page-head p { color: var(--muted); margin: 0; max-width: 38em; }
+.page-head p { color: var(--muted); margin: 0; max-width: 62em; }
 .page-head .label { margin-bottom: 1.1rem; }
 .page-body { padding: 1.5rem 0 6rem; }
 .sub { font-size: 1.1rem; font-weight: 800; margin: 3.6rem 0 .6rem; display: flex; align-items: center; gap: 1rem; letter-spacing: -0.02em; }
@@ -538,14 +538,17 @@ html[lang="en"] [lang="ko"] { display: none !important; }
 .tl { margin-top: 1.4rem; }
 .tl-years { display: grid; grid-template-columns: 220px 1fr; }
 .tl-years span { display: none; }
-.tl-years { position: relative; margin-left: 220px; display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line); padding-bottom: .4rem; margin-bottom: .9rem; }
+.tl-years { position: relative; margin-left: 260px; display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line); padding-bottom: .4rem; margin-bottom: .9rem; }
 .tl-years span { display: block; font-size: .78rem; font-weight: 800; color: var(--muted); letter-spacing: .06em; border-left: 1px solid var(--line); padding-left: .5rem; }
-.tl-rows { display: grid; gap: .45rem; }
-.tl-row { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 0; }
-.tl-name { font-size: .88rem; font-weight: 650; color: var(--ink); text-decoration: none; padding-right: 1rem; line-height: 1.35; }
-.tl-name:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
-.tl-track { position: relative; height: 26px; background: repeating-linear-gradient(90deg, var(--paper) 0, var(--paper) calc(20% - 1px), var(--line) calc(20% - 1px), var(--line) 20%); }
-.tl-bar { position: absolute; top: 5px; height: 16px; background: var(--blue); border-radius: 2px; transition: transform .2s; }
+.tl-rows { display: grid; gap: .5rem; }
+.tl-row { display: grid; grid-template-columns: 260px 1fr; align-items: center; gap: 0; }
+.tl-name { display: block; text-align: right; padding-right: 1.1rem; text-decoration: none; color: var(--ink); line-height: 1.3; }
+.tl-name b { display: block; font-size: .88rem; font-weight: 700; }
+.tl-name i { display: block; font-style: normal; font-size: .76rem; color: var(--muted); margin-top: .1rem; }
+.tl-name b span, .tl-name i span { display: inline; }
+.tl-name:hover b { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.tl-track { position: relative; height: 30px; background: repeating-linear-gradient(90deg, var(--paper) 0, var(--paper) calc(20% - 1px), var(--line) calc(20% - 1px), var(--line) 20%); }
+.tl-bar { position: absolute; top: 7px; height: 16px; background: var(--blue); border-radius: 2px; transition: transform .2s; }
 .tl-bar.open { background: linear-gradient(90deg, var(--blue) 0, var(--blue) 72%, var(--blue-soft) 100%); border-radius: 2px 0 0 2px; }
 .tl-bar.open::after { content: ""; position: absolute; right: -9px; top: 0; border-left: 9px solid var(--blue-soft); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
 .tl-row:hover .tl-bar { transform: scaleY(1.2); }
@@ -564,8 +567,40 @@ html[lang="en"] [lang="ko"] { display: none !important; }
 .sub .count { font-size: .82rem; font-weight: 700; color: var(--muted); letter-spacing: 0; }
 
 @media (max-width: 700px) {
-  .tl-years, .tl-row { grid-template-columns: 1fr; }
+  .tl-row { grid-template-columns: 1fr; gap: .2rem; margin-bottom: .5rem; }
   .tl-years { margin-left: 0; grid-template-columns: repeat(5, 1fr); }
-  .tl-row { gap: .2rem; margin-bottom: .5rem; }
-  .tl-name { padding-right: 0; }
+  .tl-name { text-align: left; padding-right: 0; }
+  .tl-name i { display: inline; margin-left: .4rem; }
 }
+
+/* v10: 홈 포스터는 네트워크 분석 포스터가 앞에 */
+.ai1 { z-index: 2; }
+.ai2 { z-index: 1; }
+
+/* ===== v10: 논문 키워드 칩 · 연도 병합 ===== */
+.kws-label { font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 2.2rem 0 .8rem; }
+.kws-row.chips { gap: .5rem; }
+.kws-row.chips span[lang] { display: inline-block; border: 1px solid var(--blue-soft); border-radius: 99px; padding: .22rem 1rem; font-size: .85rem; font-weight: 650; color: var(--blue); background: #fff; transition: background .18s, color .18s; }
+.kws-row.chips span[lang]:hover { background: var(--blue); color: #fff; }
+
+/* 같은 해가 이어지는 논문: 연도 칸을 비우고 구분선을 옅게 */
+.entry.paper.same-year { border-top: 1px dashed #e7e5df; }
+.entry.paper.same-year .paper-side { position: relative; }
+.entry.paper.same-year .paper-side::before { content: ""; position: absolute; left: 26px; top: -2.1rem; height: 2rem; width: 1px; background: var(--line); }
+.paper-list .entry.paper { padding: 2.2rem 0 2rem; }
+
+/* ===== v10: 수상 — 상 이름이 먼저 보이게 ===== */
+.entry.award::before { width: 6px; }
+.entry.award .entry-title { font-size: .98rem; font-weight: 600; color: var(--muted); line-height: 1.5; margin-top: .1rem; }
+.entry.award .medal {
+  display: block; margin: 0 0 .35rem; padding: 0; background: none !important;
+  color: var(--blue) !important; font-size: 1.32rem; font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.25;
+}
+.entry.award[data-tier="grand"] .medal { color: #9a7518 !important; }
+.entry.award[data-tier="enc"] .medal { color: #5d6573 !important; }
+.entry.award[data-tier="center"] .medal { color: var(--blue-deep) !important; }
+.entry.award .entry-year { font-weight: 800; letter-spacing: .02em; }
+.entry.award .disc { width: 52px; height: 52px; }
+.entry.award[data-tier="grand"] .disc { border-color: #d9b45a; background: #fdf8ec; }
+.entry.award[data-tier="center"] .disc { border-color: var(--blue); background: #eef3fa; }
